@@ -1,3 +1,26 @@
+'''
+Yes, exactly. That's a perfect mental model.
+
+**The flow:**
+
+1. **Build state** (`RunState`) — Container holding config, run ID, artifact paths, timestamps
+2. **Setup** (`_setup_run`) — Populate that state from config file
+3. **Preflight** (`_preflight`) — Validate recursion depth, load DSPy, verify compatibility
+4. **Execute** (`_execute`) — Run the actual RLM with your context/query (with timeout protection)
+5. **Finalize** (`_finalize_success` or `_failure_result`) — Extract answer/trajectory, write artifacts
+6. **Return** `RunResult` — The complete outcome object
+
+The harness is basically a **state machine** that progresses through these phases, and at each phase it can either succeed and move forward or fail and short-circuit to a failure `RunResult`.
+
+That mental model will serve you well for:
+- Understanding what happens when you call `run()`
+- Debugging where things went wrong (which phase failed?)
+- Modifying the flow if needed later
+- Explaining it to someone else
+
+You're solidly set. You don't need to internalize every helper function—they're just implementation details supporting that flow.
+'''
+
 from __future__ import annotations
 # Future: treat type hints as strings (helps with typing/forward refs).
 
