@@ -1,0 +1,45 @@
+
+
+Configuration + Models -> Usually stable, not edited often during normal feature work. 
+
+    1) run_models.py -> Defines the main result shapes: namely what success looks like (RunResult) and what failure looks like (RunFailure). 
+
+    2) Settings.py -> Assembler and validator for my config settings. It reads the config file, checks that the settings are valid, and packages them into one object the program can use. If I want to edit runtime settings edit the config file. If I want to edit how settings work edit this file. 
+
+    3) env_loader.py -> Loads relevant env files for a run configuration. 
+
+Runtime Bootstrap: -> Usually stable, not edited often during normal feature work.
+
+    1) runtime_env.py -> Resolves and validates dspy imports for the program. This is the only module with fallback import handling because dspy is a critical dependency. 
+    
+Tool Governance: ->: Usually stable; edited when tool policy changes. 
+
+    1) tools.py -> Validates user-provided tools (callable, valid identifier, no reserved-name conflicts, no duplicates)
+
+Compatibility/preflight: -> Usually stable, not edited often during normal feature work.
+
+    1) compat.py -> Verifies DSPy version/API compatibility and confirms Deno is available for sandbox execution.
+
+Runtime Construction: -> Usually stable, not edited often during normal feature work.
+
+    1) build.py -> Builds the runtime object (specifically a bundle) including the LM, optional sub-LM, deno/sandbox interpreter and runtime checks.
+
+Artifacts: Usually stable, not edited often during normal feature work.
+
+    1) artifacts.py -> Builds the artifacts architecture. 
+
+Package Surface & Entry: Usually stable, not edited often during normal feature work.
+
+    1) __init__.py -> Defines the package surface by re-exporting the main run entry point. 
+
+    2) __main__.py -> Defines the command-line/module entrypoint by calling main() when the package is run directly. 
+
+    3) main.py -> Defines the CLI argument parser and harness entry point.
+
+Local Enviroment Configuration: Usually stable, not edited often during normal feature work. 
+
+    1) .env -> Stores enviroment variables used at runtime, such as API keys or local configuration value. 
+
+Verification: Usually stable, edited when startup validation or minimal end-to-end checks change. 
+
+    1) smoke.py -> Runs smoke checks for the RLM harness, including Deno availability, DSPy compatibility, interpreter startup, and a minimal SUBMIT flow. 
